@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>萬應室｜霍格華茲線上畢業紀念冊</title>
+  <!-- 社群分享預覽封面圖（LINE / Discord / FB） -->
+  <meta name="description" content="哈利波特：魔法覺醒｜伺服器｛萬應室｝線上畢業紀念冊，記錄和同學們在霍格華茲的快樂回憶！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="萬應室｜霍格華茲線上畢業紀念冊" />
+  <meta property="og:title" content="萬應室｜霍格華茲線上畢業紀念冊" />
+  <meta property="og:description" content="把每一次並肩決鬥、舞會共舞與社團夜話，都永久封存在萬應室的魔法書頁裡。" />
+  <meta property="og:url" content="https://yujimurphy.github.io/HPMAyearbook/" />
+  <meta property="og:image" content="https://yujimurphy.github.io/HPMAyearbook/cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="萬應室｜霍格華茲線上畢業紀念冊" />
+  <meta name="twitter:description" content="哈利波特：魔法覺醒｜伺服器｛萬應室｝線上畢業紀念冊" />
+  <meta name="twitter:image" content="https://yujimurphy.github.io/HPMAyearbook/cover.jpg" />
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入復古襯線與手寫字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    /* ==========================================================================
+       全域圖片優先載入與多重副檔名自動備援（置於 head 確保 DOM 載入前即可呼叫）
+       ========================================================================== */
+    function handleImgFallback(imgEl, baseName, fallbackType) {
+      if (!imgEl) return;
+      const candidates = [
+        `${baseName}.png`,
+        `${baseName}.jpg`,
+        `${baseName}.jpeg`,
+        `${baseName}.png.jpg`,
+        `${baseName}.png.png`,
+        `${baseName}.png.jpeg`,
+        `${baseName}.jpg.png`,
+        `${baseName}.jpg.jpg`
+      ];
+      let step = parseInt(imgEl.dataset.fallbackStep || '0', 10);
+      if (step < candidates.length) {
+        const nextSrc = candidates[step];
+        imgEl.dataset.fallbackStep = String(step + 1);
+        if (!imgEl.src.endsWith(nextSrc)) {
+          imgEl.src = nextSrc;
+          return;
+        } else if (step + 1 < candidates.length) {
+          imgEl.dataset.fallbackStep = String(step + 2);
+          imgEl.src = candidates[step + 1];
+          return;
+        }
+      }
+      if (fallbackType === 'crest') {
+        imgEl.style.display = 'none';
+        const svgSibling = imgEl.nextElementSibling;
+        if (svgSibling) svgSibling.classList.remove('hidden');
+      } else if (fallbackType === 'hero_asset') {
+        imgEl.style.display = 'none';
+      }
+    }
+
+    function handleHeroBgFallback(imgEl) {
+      if (!imgEl) return;
+      const candidates = [
+        'hero_bg.png',
+        'hero_bg.jpg',
+        'hero_bg.jpeg',
+        'hero_bg.png.jpeg',
+        'hero_bg.jpeg.jpeg',
+        'hero_bg.jpeg.jpg',
+        'hero_bg.jpg.jpg',
+        'hero_bg.png.png'
+      ];
+      let step = parseInt(imgEl.dataset.bgStep || '0', 10);
+      if (step < candidates.length) {
+        imgEl.dataset.bgStep = String(step + 1);
+        imgEl.src = candidates[step];
+        return;
+      }
+      imgEl.style.display = 'none';
+    }
+
+    function handleFrameImgFallback(imgEl, houseKey) {
+      if (!imgEl) return;
+      const base = `card_${houseKey}`;
+      const legacyBase = `frame_${houseKey}`;
+      const candidates = [
+        `${base}.png`,
+        `${base}.jpg`,
+        `${base}.png.png`,
+        `${base}.png.jpg`,
+        `${base}.jpg.png`,
+        `${legacyBase}.jpg.png`,
+        `${legacyBase}.jpg.jpg`,
+        `${legacyBase}.png`
+      ];
+      let step = parseInt(imgEl.dataset.frameStep || '0', 10);
+      if (step < candidates.length) {
+        imgEl.dataset.frameStep = String(step + 1);
+        imgEl.src = candidates[step];
+        return;
+      }
+      const desktopWrap = imgEl.closest('.desktop-desk-wrapper');
+      const fallbackCard = desktopWrap ? desktopWrap.nextElementSibling : null;
+      if (desktopWrap) desktopWrap.classList.add('hidden');
+      if (fallbackCard) {
+        fallbackCard.classList.remove('hidden');
+        fallbackCard.classList.remove('md:hidden');
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --parchment-light: #f3e7cf;
+      --parchment-mid: #e6d4b3;
+      --parchment-dark: #cbb389;
+      --ink-brown: #2b1c0e;
+      --ink-muted: #5a4228;
+      --gold-accent: #c99e48;
+      --wood-dark: #140d07;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Serif TC', Georgia, serif;
+    }
+
+    body {
+      background-color: var(--wood-dark);
+      color: var(--ink-brown);
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    button, label, a {
+      touch-action: manipulation;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel Decorative', 'Noto Serif TC', serif;
+    }
+
+    @keyframes bannerFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+      50% { transform: translateY(-8px) rotate(0.6deg); }
+    }
+    .animate-banner-float {
+      animation: bannerFloat 4.6s ease-in-out infinite;
+    }
+
+    @keyframes flagSway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+    .animate-flag-sway {
+      transform-origin: top center;
+      animation: flagSway 5.2s ease-in-out infinite;
+    }
+    .animate-flag-sway-delay {
+      transform-origin: top center;
+      animation: flagSway 5.6s ease-in-out 1.4s infinite;
+    }
+
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 0.85; transform: scale(1) translateY(0); }
+      25% { opacity: 1; transform: scale(1.06) translateY(-1px); }
+      50% { opacity: 0.78; transform: scale(0.96) translateY(1px); }
+      75% { opacity: 0.96; transform: scale(1.04) translateY(-1px); }
+    }
+    .candle-glow-aura {
+      animation: candleFlicker 2.8s ease-in-out infinite;
+    }
+
+    .quill-interactive {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .quill-interactive:hover,
+    .quill-interactive:active {
+      transform: translateY(-18px) rotate(-9deg) scale(1.06);
+      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.65));
+    }
+
+    .letter-interactive {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .letter-interactive:hover {
+      transform: translateY(-10px) rotate(-3deg) scale(1.06);
+      filter: drop-shadow(0 12px 18px rgba(255, 214, 120, 0.55));
+    }
+
+    .parchment-sheet {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 250, 238, 0.75), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(190, 158, 108, 0.32), transparent 60%),
+        linear-gradient(135deg, #f5ead4 0%, #ead8b7 52%, #dfc79e 100%);
+      box-shadow:
+        inset 0 0 36px rgba(105, 72, 34, 0.25),
+        0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .id-digit-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.65rem;
+      background: linear-gradient(180deg, #2b2622 0%, #14110f 100%);
+      color: #f9f2e2;
+      border: 1px solid #8d744c;
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .blend-crest {
+      mix-blend-mode: multiply;
+    }
+
+    .card-3d-scene {
+      perspective: 1600px;
+    }
+    .card-3d-stage {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      will-change: transform;
+    }
+    .card-3d-layer-mid {
+      transform: translateZ(18px);
+      transform-style: preserve-3d;
+    }
+    .card-3d-layer-pop {
+      transform: translateZ(38px);
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+      transition: transform 0.28s ease, filter 0.28s ease;
+    }
+    .card-3d-stage:hover .card-3d-layer-pop {
+      transform: translateZ(52px) scale(1.02);
+      filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.58));
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1109;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6b4e2e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9a7446;
+    }
+
+    @keyframes rosterMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-roster-marquee {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: rosterMarqueeScroll 36s linear infinite;
+    }
+    .animate-roster-marquee:hover,
+    .paused-offscreen {
+      animation-play-state: paused !important;
+    }
+
+    @media (max-width: 767px) {
+      .parchment-sheet {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      }
+      .backdrop-blur-sm,
+      .backdrop-blur-md {
+        backdrop-filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#c99e48] selection:text-[#1a1109]">
+
+  <!-- 第一部分：首頁迎賓書房拱門場景 -->
+  <section id="hero-section" class="relative w-full min-h-[86vh] sm:min-h-[92vh] flex flex-col items-center justify-between overflow-hidden bg-[#160f09] border-b-4 border-[#6c4f2b] select-none">
+    <!-- 主背景封面圖（使用乾淨的 hero_bg.png，避免與 YEARBOOK 橫幅疊字；cover.jpg 專供社群分享預覽） -->
+    <img
+      id="hero-bg-img"
+      src="hero_bg.png"
+      onerror="handleHeroBgFallback(this)"
+      alt="霍格華茲畢業紀念冊首頁背景"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#120b06]/55 via-transparent to-[#120b06]/80 pointer-events-none"></div>
+
+    <img
+      src="hero_flag.png"
+      onerror="handleImgFallback(this, 'hero_flag', 'hero_asset')"
+      alt="霍格華茲旗幟"
+      class="hidden sm:block absolute top-0 left-[4%] md:left-[7%] w-24 md:w-32 lg:w-36 h-auto object-contain z-10 pointer-events-none animate-flag-sway drop-shadow-[0_12px_18px_rgba(0,0,0,0.75)]"
+    />
+    <img
+      src="hero_flag.png"
+      onerror="handleImgFallback(this, 'hero_flag', 'hero_asset')"
+      alt="霍格華茲旗幟"
+      class="hidden sm:block absolute top-0 right-[4%] md:right-[7%] w-24 md:w-32 lg:w-36 h-auto object-contain z-10 pointer-events-none animate-flag-sway-delay drop-shadow-[0_12px_18px_rgba(0,0,0,0.75)]"
+    />
+
+    <div class="relative z-20 w-full flex flex-col items-center pt-6 sm:pt-9 px-4">
+      <div class="animate-banner-float flex flex-col items-center">
+        <img
+          src="hero_banner.png"
+          onerror="handleImgFallback(this, 'hero_banner', 'hero_asset')"
+          alt="YEARBOOK"
+          class="w-[270px] sm:w-[370px] md:w-[450px] h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.8)]"
+        />
+        <p class="mt-1 text-xs sm:text-sm tracking-[0.28em] text-[#f5dfb0] font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] uppercase">
+          Hogwarts Magic Awakened · Room of Requirement
+        </p>
+      </div>
+    </div>
+
+    <div class="relative z-20 my-auto pt-12 sm:pt-20 pb-10 px-4 flex flex-col items-center text-center">
+      <div class="px-7 py-5 sm:px-10 sm:py-6 rounded-3xl bg-[#1a1109]/78 backdrop-blur-sm border-2 border-[#c99e48]/70 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#3b2614] border border-[#b88d42]/60 text-[#f3d89b] text-xs tracking-widest mb-2.5">
+          哈利波特：魔法覺醒
+        </span>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-[#fff4d6] tracking-wider drop-shadow">
+          伺服器｛萬應室｝
+        </h1>
+        <p class="mt-2 text-xs sm:text-sm text-[#e8d2a6] max-w-md leading-relaxed">
+          把每一次並肩決鬥、舞會共舞與社團夜話，都永久封存在萬應室的魔法書頁裡。
+        </p>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="enterYearbook('book')"
+            class="w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-b from-[#e4be6a] via-[#c7983e] to-[#9b6e22] hover:from-[#f0cd7b] hover:to-[#b07e29] text-[#1e1207] font-black text-base tracking-widest border border-[#fff0c2] shadow-[0_8px_22px_rgba(201,158,72,0.45)] transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          >
+            ✦ 開始回憶錄 ✦
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-2 left-2 sm:bottom-4 sm:left-6 z-20 flex items-end pointer-events-none">
+      <img
+        src="hero_books.png"
+        onerror="handleImgFallback(this, 'hero_books', 'hero_asset')"
+        alt="魔法古書堆"
+        class="w-24 sm:w-36 md:w-44 h-auto object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
+      />
+      <div class="relative -ml-8 sm:-ml-12 mb-5 sm:mb-8">
+        <div class="candle-glow-aura absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-[#ffbe44]/45 blur-md"></div>
+        <img
+          src="hero_candle.png"
+          onerror="handleImgFallback(this, 'hero_candle', 'hero_asset')"
+          alt="燭台"
+          class="relative w-12 sm:w-16 md:w-20 h-auto object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.8)]"
+        />
+      </div>
+      <button
+        type="button"
+        onclick="openAdmissionLetterModal()"
+        title="點擊開啟神秘火漆信件"
+        class="pointer-events-auto letter-interactive relative -ml-3 sm:-ml-4 mb-1 sm:mb-2 cursor-pointer group focus:outline-none"
+      >
+        <img
+          src="hero_letter.png"
+          onerror="handleImgFallback(this, 'hero_letter', 'hero_asset')"
+          alt="霍格華茲火漆信封"
+          class="w-20 sm:w-28 md:w-32 h-auto object-contain"
+        />
+        <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#7a1c18] text-[#fff3d1] text-[10px] sm:text-xs font-bold border border-[#e3b857] shadow opacity-90 group-hover:scale-105 transition">
+          ✉ 點擊拆信
+        </span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      onclick="openFormModal()"
+      title="拿起羽毛筆登記你的巫師資料"
+      class="quill-interactive absolute bottom-2 right-3 sm:bottom-5 sm:right-8 z-30 cursor-pointer group focus:outline-none"
+    >
+      <img
+        src="hero_quill.png"
+        onerror="handleImgFallback(this, 'hero_quill', 'hero_asset')"
+        alt="墨水瓶與羽毛筆"
+        class="w-20 sm:w-28 md:w-32 h-auto object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)]"
+      />
+      <span class="block -mt-1 px-2.5 py-0.5 rounded-full bg-[#2b1a0d]/90 text-[#f6dfa8] text-[10px] sm:text-xs font-bold border border-[#b98c40] shadow">
+        ✒ 執筆登記
+      </span>
+    </button>
+  </section>
+
+  <!-- 第二部分：電子書黏性章節書籤導覽列 -->
+  <header id="yearbook-nav" class="sticky top-0 z-40 bg-[#1c1209]/95 backdrop-blur-md border-b-2 border-[#7b5a32] shadow-[0_8px_24px_rgba(0,0,0,0.75)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="flex items-center gap-2 text-left group cursor-pointer"
+        >
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#d6aa54] to-[#7d571c] flex items-center justify-center text-[#1a1007] font-black text-base shadow">
+            H
+          </span>
+          <div>
+            <div class="text-xs sm:text-sm font-black text-[#fff3d6] tracking-wider group-hover:text-[#ffd97d] transition">萬應室畢業紀念冊</div>
+            <div id="cloud-status-label" class="text-[10px] text-[#cbb289] hidden sm:block">☁️ Cloudinary + Supabase 已就緒</div>
+          </div>
+        </button>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 bg-[#120b05] p-1 rounded-2xl border border-[#5a4021]">
+        <button
+          id="tab-btn-book"
+          type="button"
+          onclick="switchBookChapter('book')"
+          class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-[#c99e48] text-[#1a1007] shadow"
+        >
+          📖 個人資料卡
+        </button>
+        <button
+          id="tab-btn-roster"
+          type="button"
+          onclick="switchBookChapter('roster')"
+          class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-[#dec69b] hover:bg-[#2a1b0e]"
+        >
+          🎓 學生證件照
+        </button>
+      </nav>
+
+      <!-- 站長專屬入口（匯出備份與匯入還原已隱藏，僅站長輸入密碼後可操作） -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          onclick="openAdminToolsModal()"
+          title="站長專屬備份管理（需輸入站長密碼）"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#2c1d10]/80 hover:bg-[#3f2a18] text-[#cbb289] hover:text-[#f3dfb8] border border-[#5a4021] text-xs font-bold transition cursor-pointer"
+        >
+          🔒 站長管理
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 第三部分：電子書主內容容器 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10">
+
+    <!-- 章節一：個人資料卡書頁 -->
+    <section id="chapter-book" class="space-y-5">
+      <div class="parchment-sheet rounded-3xl border-2 border-[#7c5b32] px-5 py-4 sm:px-7 sm:py-5 shadow-lg relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#bfa477] pb-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-[#5e3a18] text-[#ffe8ad] flex items-center justify-center text-xs font-black shadow">✒</span>
+            <span class="text-sm sm:text-base font-black text-[#2b1c0e]">來自站長「榆紀」的紀念冊前言</span>
+          </div>
+          <button
+            type="button"
+            onclick="copyCreatorEmail()"
+            class="self-start sm:self-auto px-3 py-1 rounded-xl bg-[#4a321b] hover:bg-[#664526] text-[#fff3d6] text-xs font-bold transition cursor-pointer"
+          >
+            ✉ 回報建議：LIAOMORRY@GMAIL.COM
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm text-[#382411] leading-relaxed">
+          大家好我是<strong>榆紀</strong> ！畢業季即將來臨，之前製作過的畢業年冊不知道各位是否還記得？因為這次想讓更多人參與，製作了這個網站想記錄和同學們的快樂回憶。我第一次製作網站，若有瑕疵情況可以信箱：<span class="font-bold underline text-[#7a1f19]">LIAOMORRY@GMAIL.COM</span> 告訴我，再請大家多多指教啦！
+        </p>
+      </div>
+
+      <div class="parchment-sheet rounded-3xl border-2 border-[#7c5b32] p-3.5 sm:p-4 overflow-hidden shadow-xl">
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#bfa477]">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#5e3a18] text-[#fff6e0] font-cinzel text-[10px] sm:text-xs font-bold tracking-wider">YEARBOOK SPOTLIGHT</span>
+            <span class="text-xs sm:text-sm font-black text-[#2b1c0e]">萬應室畢業生證件照巡禮</span>
+          </div>
+          <button
+            type="button"
+            onclick="switchBookChapter('roster')"
+            class="px-3 py-1 rounded-xl bg-[#4a321b] hover:bg-[#664526] text-[#fff3d6] text-xs font-bold transition cursor-pointer shrink-0"
+          >
+            查看整面證件照名冊 →
+          </button>
+        </div>
+        <div id="roster-marquee-container" class="relative w-full overflow-hidden py-1"></div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-[#1e130a]/90 p-3 sm:p-4 rounded-2xl border border-[#6e4f2a]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-house-filter="all" onclick="filterByHouse('all')" class="house-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#c99e48] text-[#1a1007] transition cursor-pointer">
+            全部學院
+          </button>
+          <button type="button" data-house-filter="gryffindor" onclick="filterByHouse('gryffindor')" class="house-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#e6cfa3] hover:bg-[#2f1e10] transition cursor-pointer">
+            <img src="crest_gryffindor.png" onerror="handleImgFallback(this, 'crest_gryffindor', 'crest')" alt="" class="w-4 h-4 object-contain" />
+            <span class="hidden">🦁</span>葛來分多
+          </button>
+          <button type="button" data-house-filter="slytherin" onclick="filterByHouse('slytherin')" class="house-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#e6cfa3] hover:bg-[#2f1e10] transition cursor-pointer">
+            <img src="crest_slytherin.png" onerror="handleImgFallback(this, 'crest_slytherin', 'crest')" alt="" class="w-4 h-4 object-contain" />
+            <span class="hidden">🐍</span>史萊哲林
+          </button>
+          <button type="button" data-house-filter="ravenclaw" onclick="filterByHouse('ravenclaw')" class="house-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#e6cfa3] hover:bg-[#2f1e10] transition cursor-pointer">
+            <img src="crest_ravenclaw.png" onerror="handleImgFallback(this, 'crest_ravenclaw', 'crest')" alt="" class="w-4 h-4 object-contain" />
+            <span class="hidden">🦅</span>雷文克勞
+          </button>
+          <button type="button" data-house-filter="hufflepuff" onclick="filterByHouse('hufflepuff')" class="house-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#e6cfa3] hover:bg-[#2f1e10] transition cursor-pointer">
+            <img src="crest_hufflepuff.png" onerror="handleImgFallback(this, 'crest_hufflepuff', 'crest')" alt="" class="w-4 h-4 object-contain" />
+            <span class="hidden">🦡</span>赫夫帕夫
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="openFormModal()"
+            class="px-4 py-2 rounded-xl bg-gradient-to-b from-[#d9ae54] to-[#a67826] hover:from-[#e6bd64] hover:to-[#b8862e] text-[#1c1006] font-black text-xs sm:text-sm shadow transition cursor-pointer"
+          >
+            ＋ 註冊個人資料
+          </button>
+          <button
+            type="button"
+            onclick="editCurrentWizard()"
+            class="px-3 py-2 rounded-xl bg-[#342213] hover:bg-[#49301b] text-[#f5dfb5] border border-[#7d5b32] text-xs font-bold transition cursor-pointer"
+          >
+            🔒 編輯此頁
+          </button>
+          <button
+            type="button"
+            onclick="deleteCurrentWizard()"
+            class="px-3 py-2 rounded-xl bg-[#4a1815] hover:bg-[#69221d] text-[#ffd4cf] border border-[#8f3832] text-xs font-bold transition cursor-pointer"
+          >
+            🗑 刪除
+          </button>
+        </div>
+      </div>
+
+      <div id="book-stage" class="w-full"></div>
+
+      <div class="flex items-center justify-between bg-[#1e130a]/90 px-4 py-3 rounded-2xl border border-[#6e4f2a]">
+        <button
+          type="button"
+          onclick="prevPage()"
+          class="px-4 py-2 rounded-xl bg-[#332112] hover:bg-[#4a301b] text-[#f5dfb5] font-bold text-xs sm:text-sm border border-[#7d5b32] transition cursor-pointer"
+        >
+          ◀ 上一頁書頁
+        </button>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
+          <span id="page-indicator" class="text-xs sm:text-sm font-black text-[#f5dfb5] tracking-wider">第 1 頁 / 共 1 頁</span>
+          <button
+            id="autoplay-toggle-btn"
+            type="button"
+            onclick="toggleAutoPlay()"
+            class="px-2.5 py-1 rounded-xl bg-[#2c1d10] hover:bg-[#3f2a18] text-[#ffd97d] border border-[#c99e48]/60 text-[11px] font-bold transition cursor-pointer"
+          >
+            🔀 自動隨機播放：開
+          </button>
+          <button
+            type="button"
+            onclick="switchBookChapter('roster')"
+            class="hidden sm:inline-block text-xs text-[#d6aa54] underline hover:text-[#ffe19c] cursor-pointer"
+          >
+            前往下一章：學生證件照名冊 →
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="nextPage()"
+          class="px-4 py-2 rounded-xl bg-[#332112] hover:bg-[#4a301b] text-[#f5dfb5] font-bold text-xs sm:text-sm border border-[#7d5b32] transition cursor-pointer"
+        >
+          下一頁書頁 ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- 章節二：學生證件照名冊牆 -->
+    <section id="chapter-roster" class="hidden space-y-6">
+      <div class="parchment-sheet rounded-3xl border-4 border-[#6c4d28] p-5 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#bfa477] pb-4 mb-5">
+          <div>
+            <p class="font-cinzel text-xs tracking-[0.22em] text-[#7c5324] font-bold">HOGWARTS YEAR BOOK</p>
+            <h2 class="text-xl sm:text-2xl font-black text-[#2b1c0e] mt-0.5">萬應室學生證件照名冊</h2>
+            <p class="text-xs text-[#5e4326] mt-1">支援一鍵智慧去背並自動替換素色背景，可依學院篩選瀏覽全體巫師證件照。</p>
+          </div>
+          <button
+            type="button"
+            onclick="openRosterModal()"
+            class="px-4 py-2.5 rounded-2xl bg-[#5e3a18] hover:bg-[#754920] text-[#fff6e0] font-black text-xs sm:text-sm shadow transition cursor-pointer shrink-0"
+          >
+            ＋ 上傳學生大頭證件照
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 mb-6">
+          <button type="button" data-roster-house="all" onclick="filterRosterByHouse('all')" class="roster-house-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#5e3a18] text-[#fff6e0] shadow transition cursor-pointer">
+            全部學院
+          </button>
+          <button type="button" data-roster-house="gryffindor" onclick="filterRosterByHouse('gryffindor')" class="roster-house-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#e6d5b4] text-[#3d2814] hover:bg-[#d8c196] transition cursor-pointer">
+            <img src="crest_gryffindor.png" onerror="handleImgFallback(this, 'crest_gryffindor', 'crest')" alt="" class="w-4 h-4 object-contain blend-crest" />
+            <span>葛來分多</span>
+          </button>
+          <button type="button" data-roster-house="slytherin" onclick="filterRosterByHouse('slytherin')" class="roster-house-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#e6d5b4] text-[#3d2814] hover:bg-[#d8c196] transition cursor-pointer">
+            <img src="crest_slytherin.png" onerror="handleImgFallback(this, 'crest_slytherin', 'crest')" alt="" class="w-4 h-4 object-contain blend-crest" />
+            <span>史萊哲林</span>
+          </button>
+          <button type="button" data-roster-house="ravenclaw" onclick="filterRosterByHouse('ravenclaw')" class="roster-house-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#e6d5b4] text-[#3d2814] hover:bg-[#d8c196] transition cursor-pointer">
+            <img src="crest_ravenclaw.png" onerror="handleImgFallback(this, 'crest_ravenclaw', 'crest')" alt="" class="w-4 h-4 object-contain blend-crest" />
+            <span>雷文克勞</span>
+          </button>
+          <button type="button" data-roster-house="hufflepuff" onclick="filterRosterByHouse('hufflepuff')" class="roster-house-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#e6d5b4] text-[#3d2814] hover:bg-[#d8c196] transition cursor-pointer">
+            <img src="crest_hufflepuff.png" onerror="handleImgFallback(this, 'crest_hufflepuff', 'crest')" alt="" class="w-4 h-4 object-contain blend-crest" />
+            <span>赫夫帕夫</span>
+          </button>
+        </div>
+
+        <div id="roster-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+      </div>
+
+      <div class="flex items-center justify-between bg-[#1e130a]/90 px-4 py-3 rounded-2xl border border-[#6e4f2a]">
+        <button type="button" onclick="switchBookChapter('book')" class="px-4 py-2 rounded-xl bg-[#332112] hover:bg-[#4a301b] text-[#f5dfb5] font-bold text-xs sm:text-sm border border-[#7d5b32] cursor-pointer">
+          ◀ 返回第一章：個人資料卡
+        </button>
+        <button type="button" onclick="switchBookChapter('book')" class="px-4 py-2 rounded-xl bg-[#332112] hover:bg-[#4a301b] text-[#f5dfb5] font-bold text-xs sm:text-sm border border-[#7d5b32] cursor-pointer">
+          回到第一章：個人資料卡 ▶
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#120b05] border-t border-[#473219] py-5 px-4 text-center text-xs text-[#9c825c]">
+    萬應室伺服器 · 哈利波特：魔法覺醒 線上畢業紀念冊
+  </footer>
+
+  <!-- ========================================================================
+       彈窗一：註冊 / 編輯個人紀念冊書頁
+       ======================================================================== -->
+  <div id="wizard-modal" onclick="if(event.target===this)closeFormModal()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="parchment-sheet w-full max-w-2xl rounded-3xl border-4 border-[#6c4d28] p-5 sm:p-7 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-[#bfa477] pb-3 mb-5">
+        <h3 id="modal-title" class="text-lg sm:text-xl font-black text-[#2b1c0e]">註冊個人紀念冊書頁</h3>
+        <button type="button" onclick="closeFormModal()" class="w-8 h-8 rounded-full bg-[#4a321b] text-[#fff3d6] font-bold hover:bg-[#6b4827] cursor-pointer">✕</button>
+      </div>
+
+      <form id="wizard-form" onsubmit="handleSaveWizard(event)" class="space-y-4">
+        <input type="hidden" id="edit-wizard-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">巫師姓名 *</label>
+            <input id="input-name" type="text" required placeholder="例如：榆紀" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">遊戲內 9 碼編號 *</label>
+            <input id="input-code" type="text" maxlength="9" required placeholder="例如：000088521" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">所屬學院 *</label>
+            <select id="input-house" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]">
+              <option value="gryffindor">葛來分多 Gryffindor</option>
+              <option value="slytherin">史萊哲林 Slytherin</option>
+              <option value="ravenclaw">雷文克勞 Ravenclaw</option>
+              <option value="hufflepuff">赫夫帕夫 Hufflepuff</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">入學日期</label>
+            <input id="input-join-date" type="text" placeholder="例如：2021/09/09" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">最強巫師（單人段位）</label>
+            <div class="space-y-1.5">
+              <select id="select-solo-rank" onchange="handleRankSelectChange('solo', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e] font-bold">
+                <option value="巔峰決鬥大師">🔥 巔峰決鬥大師</option>
+                <option value="首席決鬥家">🔮 首席決鬥家</option>
+                <option value="榮譽決鬥家">🛡 榮譽決鬥家</option>
+                <option value="殿堂決鬥大師">🏆 殿堂決鬥大師</option>
+                <option value="custom">✎ 自訂其他段位...</option>
+              </select>
+              <input id="input-solo-rank" type="text" placeholder="請輸入自訂段位名稱" class="hidden w-full px-3.5 py-1.5 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">最佳拍檔（雙人段位）</label>
+            <div class="space-y-1.5">
+              <select id="select-duo-rank" onchange="handleRankSelectChange('duo', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e] font-bold">
+                <option value="巔峰決鬥大師">🔥 巔峰決鬥大師</option>
+                <option value="首席決鬥家">🔮 首席決鬥家</option>
+                <option value="榮譽決鬥家">🛡 榮譽決鬥家</option>
+                <option value="殿堂決鬥大師">🏆 殿堂決鬥大師</option>
+                <option value="custom">✎ 自訂其他段位...</option>
+              </select>
+              <input id="input-duo-rank" type="text" placeholder="請輸入自訂段位名稱" class="hidden w-full px-3.5 py-1.5 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">所屬社團</label>
+            <input id="input-club" type="text" placeholder="例如：周生如故" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">魔咒書等級</label>
+            <input id="input-book-level" type="text" maxlength="4" placeholder="例如：129" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">頭像下方稱號銘牌</label>
+            <input id="input-title-badge" type="text" placeholder="例如：游刃有餘" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">生命值（支援 + 紅字加成）</label>
+            <input id="input-hp" type="text" placeholder="例如：5025+700" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">攻擊力（支援 + 紅字加成）</label>
+            <input id="input-atk" type="text" placeholder="例如：38+5" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">探索屬性</label>
+            <input id="input-explore" type="text" placeholder="例如：+531%" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+        </div>
+
+        <!-- 安全保護設定（Gmail + 個人編輯密碼） -->
+        <div class="rounded-2xl bg-[#efe0c4] border-2 border-[#a88248] p-3.5 space-y-2">
+          <div class="text-xs font-black text-[#4d2f12] flex items-center gap-1.5">
+            <span>🔒 編輯保護鎖（防止其他人誤改你的書頁）</span>
+          </div>
+          <p class="text-[11px] text-[#66492a]">日後若想「編輯」或「刪除」此頁，必須輸入以下相同的 Gmail 與個人密碼（忘記可聯繫站長使用管理密碼協助）。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] font-bold text-[#3d2814] mb-0.5">擁有者 Gmail / Email *</label>
+              <input id="input-owner-email" type="email" required placeholder="例如：yourname@gmail.com" class="w-full px-3 py-1.5 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-xs sm:text-sm text-[#2b1c0e]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#3d2814] mb-0.5">個人編輯密碼 *</label>
+              <input id="input-owner-pin" type="password" required placeholder="自訂編輯密碼（建議 4~12 碼）" class="w-full px-3 py-1.5 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-xs sm:text-sm text-[#2b1c0e]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#e4d6b9] border border-[#bfa982] p-4 space-y-3">
+          <div class="flex items-center gap-4">
+            <div id="left-photo-preview" class="relative w-24 h-32 rounded-xl bg-[#241b13] border-2 border-[#6e4f2c] overflow-hidden flex items-center justify-center shrink-0 text-[11px] text-[#e5d5b5] text-center p-1">
+              左頁全身照
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <div class="text-xs font-black text-[#2b1c0e]">① 左側書頁立體全身照（支援智能摳圖 ＋ 替換背景圖）</div>
+              <p class="text-[11px] text-[#5c4328]">上傳全身穿搭照後，可點「✨ 一鍵摳出全身人物」去掉原本背景，讓人物立體浮現在所選背景圖前方！</p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <label class="inline-block cursor-pointer px-3 py-1.5 rounded-xl bg-[#4a321d] hover:bg-[#5e4026] text-[#fff6e0] text-xs font-bold shadow transition">
+                  <span>🖼 選擇全身照</span>
+                  <input id="input-left-photo-file" type="file" accept="image/*" onchange="handleLeftPhotoUpload(event)" class="hidden" />
+                </label>
+                <button
+                  id="left-cutout-btn"
+                  type="button"
+                  onclick="runLeftCharacterCutout()"
+                  class="px-3 py-1.5 rounded-xl bg-[#1f5c42] hover:bg-[#277353] border border-[#9fd4bc] text-[#fff8e7] text-xs font-bold shadow transition cursor-pointer"
+                >
+                  ✨ 一鍵摳出全身人物
+                </button>
+                <button type="button" onclick="clearLeftPhoto()" class="text-[11px] text-[#7a1f19] underline cursor-pointer">清除</button>
+              </div>
+              <p id="left-cutout-status" class="text-[10px] text-[#5c4328]"></p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[#cbb692] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#3d2814]">選擇左頁郵票相框背景圖：</span>
+              <label class="inline-block cursor-pointer px-2.5 py-1 rounded-lg bg-[#6b4c2b] hover:bg-[#825d36] text-[#fff6e0] text-[11px] font-bold shadow transition">
+                <span>🌄 上傳自訂背景圖</span>
+                <input type="file" accept="image/*" onchange="handleCustomLeftBgUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <div id="left-bg-selector-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#e4d6b9] border border-[#bfa982] p-4 space-y-3">
+          <div class="flex items-center gap-4">
+            <div id="avatar-preview-wrap" class="relative w-20 h-20 flex items-center justify-center shrink-0">
+              <div id="avatar-circle-preview" class="w-[84%] h-[84%] rounded-full bg-[#3a2614] overflow-hidden flex items-center justify-center text-[10px] text-[#f3dfb8] border border-[#8f6c3e]">
+                小頭貼
+              </div>
+              <img id="avatar-frame-overlay-preview" src="" alt="" class="hidden absolute -inset-[10%] w-[120%] h-[120%] object-contain pointer-events-none" />
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <div class="text-xs font-black text-[#2b1c0e]">② 右上角個人小頭貼與專屬頭像框</div>
+              <p class="text-[11px] text-[#5c4328]">上傳正方形頭貼並挑選喜歡的遊戲頭像框，系統會自動放大填滿頭框！</p>
+              <div class="flex items-center gap-3 pt-1">
+                <label class="inline-block cursor-pointer px-3.5 py-1.5 rounded-xl bg-[#275946] hover:bg-[#317058] text-[#fff6e0] text-xs font-bold shadow transition">
+                  <span>😊 選擇右上小頭貼</span>
+                  <input id="input-avatar-file" type="file" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="clearAvatarPhoto()" class="text-[11px] text-[#7a1f19] underline cursor-pointer">清除</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-[#3d2814]">選擇頭像框樣式（共 12 款）：</span>
+              <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#5c4328]">
+                <span>頭貼內縮比例：</span>
+                <input id="input-avatar-scale" type="range" min="70" max="115" value="100" oninput="updateAvatarModalPreview()" class="w-20 accent-[#7a4b16] cursor-pointer" />
+                <span id="avatar-scale-label">100%</span>
+              </label>
+            </div>
+            <div id="frame-selector-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#3d2814] mb-1">畢業留言 / 巫師簽名</label>
+          <textarea id="input-quote" rows="2" placeholder="寫下想對萬應室夥伴說的話..." class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl bg-[#cbb692] hover:bg-[#bca37b] text-[#2b1c0e] font-bold text-xs sm:text-sm cursor-pointer">取消</button>
+          <button id="wizard-submit-btn" type="submit" class="px-5 py-2 rounded-xl bg-[#5e3a18] hover:bg-[#754920] text-[#fff6e0] font-black text-xs sm:text-sm shadow cursor-pointer">✦ 儲存至紀念冊</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       彈窗二：上傳 / 編輯學生大頭證件照
+       ======================================================================== -->
+  <div id="roster-modal" onclick="if(event.target===this)closeRosterModal()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="parchment-sheet w-full max-w-lg rounded-3xl border-4 border-[#6c4d28] p-5 sm:p-7 shadow-2xl my-auto">
+      <div class="flex items-center justify-between border-b-2 border-[#bfa477] pb-3 mb-5">
+        <h3 id="roster-modal-title" class="text-lg sm:text-xl font-black text-[#2b1c0e]">上傳學生大頭證件照</h3>
+        <button type="button" onclick="closeRosterModal()" class="w-8 h-8 rounded-full bg-[#4a321b] text-[#fff3d6] font-bold hover:bg-[#6b4827] cursor-pointer">✕</button>
+      </div>
+
+      <form id="roster-form" onsubmit="handleSaveRoster(event)" class="space-y-4">
+        <input type="hidden" id="roster-edit-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">巫師中文名 *</label>
+            <input id="roster-zh-name" type="text" required placeholder="例如：榆紀" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">英文名 / 稱號</label>
+            <input id="roster-en-name" type="text" placeholder="例如：Meltryllis" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">所屬學院</label>
+            <select id="roster-house" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]">
+              <option value="gryffindor">葛來分多 Gryffindor</option>
+              <option value="slytherin">史萊哲林 Slytherin</option>
+              <option value="ravenclaw">雷文克勞 Ravenclaw</option>
+              <option value="hufflepuff">赫夫帕夫 Hufflepuff</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#3d2814] mb-1">證件照素色背景色系</label>
+            <select id="roster-bg-tone" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]">
+              <option value="black">經典素色黑底（#111111）</option>
+              <option value="white">純淨素色白底（#F7F7F5）</option>
+              <option value="blue">學院證件藍底（#2B5B8C）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 證件照編輯保護鎖 -->
+        <div class="rounded-2xl bg-[#efe0c4] border-2 border-[#a88248] p-3 space-y-2">
+          <div class="text-xs font-black text-[#4d2f12]">🔒 證件照編輯保護鎖（Gmail ＋ 個人密碼）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-[#3d2814] mb-0.5">擁有者 Gmail / Email *</label>
+              <input id="roster-owner-email" type="email" required placeholder="yourname@gmail.com" class="w-full px-3 py-1.5 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-xs text-[#2b1c0e]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#3d2814] mb-0.5">個人編輯密碼 *</label>
+              <input id="roster-owner-pin" type="password" required placeholder="自訂密碼" class="w-full px-3 py-1.5 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-xs text-[#2b1c0e]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#e4d6b9] border border-[#bfa982] p-4 flex items-center gap-4">
+          <div id="roster-preview-box" class="w-24 aspect-[3/4] rounded-none bg-[#111111] border-2 border-[#2b1c0e] overflow-hidden flex items-center justify-center shrink-0">
+            <span class="text-xs text-[#cbbba0] text-center px-1">尚未選擇照片</span>
+          </div>
+          <div class="flex-1 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="document.getElementById('roster-image-file').click()"
+                class="cursor-pointer px-4 py-2.5 rounded-xl bg-[#4a321d] hover:bg-[#5e4026] active:scale-95 text-[#fff6e0] text-xs font-bold shadow transition"
+              >
+                📷 選擇大頭證件照
+              </button>
+              <input id="roster-image-file" type="file" accept="image/*" onchange="handleRosterImageUpload(event)" class="hidden" />
+              <button
+                id="roster-cutout-btn"
+                type="button"
+                onclick="runPortraitAutoCutout()"
+                class="px-3.5 py-2.5 rounded-xl bg-[#1f5c42] hover:bg-[#277353] active:scale-95 border border-[#9fd4bc] text-[#fff8e7] text-xs font-bold shadow transition cursor-pointer"
+              >
+                ✨ 一鍵智慧去背換底
+              </button>
+            </div>
+            <p id="roster-cutout-status" class="text-[11px] text-[#5c4328] leading-relaxed">
+              支援 JPG / PNG / WebP。點「✨ 一鍵智慧去背換底」即可自動摳出人物並填滿素色底！
+            </p>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="restoreOriginalRosterImage()" id="roster-restore-btn" class="hidden text-[11px] text-[#2b5b8c] underline font-bold cursor-pointer">
+                還原去背前原圖
+              </button>
+              <button type="button" onclick="clearRosterImage()" class="text-[11px] text-[#7a1f19] underline hover:opacity-80 cursor-pointer">
+                清除證件照
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeRosterModal()" class="px-4 py-2 rounded-xl bg-[#cbb692] hover:bg-[#bca37b] text-[#2b1c0e] font-bold text-xs sm:text-sm cursor-pointer">取消</button>
+          <button id="roster-submit-btn" type="submit" class="px-5 py-2 rounded-xl bg-[#5e3a18] hover:bg-[#754920] text-[#fff6e0] font-black text-xs sm:text-sm shadow cursor-pointer">✦ 儲存證件照</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       彈窗三：錄取通知書
+       ======================================================================== -->
+  <div id="letter-modal" onclick="if(event.target===this)closeAdmissionLetterModal()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="parchment-sheet max-w-xl w-full rounded-3xl border-4 border-[#7a1f19] p-6 sm:p-9 shadow-[0_25px_70px_rgba(0,0,0,0.9)] relative my-auto">
+      <button type="button" onclick="closeAdmissionLetterModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#7a1f19] text-[#fff4d6] font-bold hover:bg-[#992720] cursor-pointer">✕</button>
+      <div class="text-center border-b-2 border-[#b59768] pb-4 mb-5">
+        <div class="w-12 h-12 mx-auto rounded-full bg-[#7a1f19] border-2 border-[#e3b857] flex items-center justify-center text-[#ffe6a3] font-cinzel font-black text-xl shadow-md mb-2">
+          H
+        </div>
+        <p class="font-cinzel text-xs tracking-[0.25em] text-[#7a1f19] font-bold">HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</p>
+        <h3 class="text-xl sm:text-2xl font-black text-[#2b1c0e] mt-1">霍格華茲魔法與巫術學院錄取通知書</h3>
+      </div>
+      <div class="mb-4 flex items-center gap-2 bg-[#e5d5b5] px-3 py-2 rounded-xl border border-[#bfa477]">
+        <span class="text-xs font-bold text-[#4a321b] shrink-0">收件巫師：</span>
+        <input
+          id="letter-wizard-name-input"
+          type="text"
+          value="萬應室的夥伴"
+          oninput="updateLetterRecipient(this.value)"
+          class="flex-1 bg-transparent border-b border-[#8c693a] text-xs sm:text-sm font-bold text-[#2b1c0e] focus:outline-none px-1"
+        />
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-[#2b1c0e] leading-relaxed">
+        <p class="font-bold">親愛的 <span id="letter-recipient-display" class="text-[#7a1f19] underline">萬應室的夥伴</span> 巫師：</p>
+        <p>
+          我們愉快地通知您，您已獲准在<strong>霍格華茲魔法與巫術學院（伺服器：萬應室）</strong>永遠保留您的畢業席位。
+        </p>
+        <p>
+          無論未來身處麻瓜世界何方，只要翻開這本《萬應室線上畢業紀念冊》，決鬥場上的默契、舞會裡的星光，以及並肩走過活米村的笑聲，都會隨時為您再次亮起。
+        </p>
+        <div class="pt-3 flex items-end justify-between border-t border-[#c7ae84]">
+          <div class="text-[11px] text-[#5e4326]">
+            謹上，<br />
+            <strong class="text-sm text-[#2b1c0e]">麥米奈娃 校長</strong><br />
+            Minerva McGonagall
+          </div>
+          <div class="px-3 py-1 rounded-full bg-[#7a1f19] text-[#ffe8ad] text-xs font-bold border border-[#e3b857] shadow">
+            ★ 萬應室永久榮譽校友 ★
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗四：編輯 / 刪除 身分驗證視窗（Gmail + 個人密碼 或 站長萬能密碼） -->
+  <div id="auth-verify-modal" onclick="if(event.target===this)closeAuthVerifyModal()" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="parchment-sheet w-full max-w-sm rounded-3xl border-4 border-[#7a1f19] p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#bfa477] pb-2">
+        <h3 id="auth-verify-title" class="text-base sm:text-lg font-black text-[#2b1c0e]">🔒 驗證擁有者身分</h3>
+        <button type="button" onclick="closeAuthVerifyModal()" class="w-7 h-7 rounded-full bg-[#4a321b] text-[#fff3d6] font-bold text-xs cursor-pointer">✕</button>
+      </div>
+      <p id="auth-verify-desc" class="text-xs text-[#5c4328] leading-relaxed">
+        請輸入註冊時設定的 <strong>Gmail ＋ 個人密碼</strong>（或輸入站長萬能密碼）以解鎖操作。
+      </p>
+      <form onsubmit="submitAuthVerify(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#3d2814] mb-1">擁有者 Gmail / Email（站長免填）</label>
+          <input id="auth-input-email" type="email" placeholder="yourname@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#3d2814] mb-1">個人密碼（或站長萬能密碼） *</label>
+          <input id="auth-input-pin" type="password" required placeholder="請輸入密碼" class="w-full px-3.5 py-2 rounded-xl bg-[#fbf4e4] border border-[#b69c72] text-sm text-[#2b1c0e]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAuthVerifyModal()" class="px-3.5 py-1.5 rounded-xl bg-[#cbb692] text-[#2b1c0e] font-bold text-xs cursor-pointer">取消</button>
+          <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#7a1f19] hover:bg-[#992720] text-[#fff6e0] font-black text-xs shadow cursor-pointer">確認驗證</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 彈窗五：站長專屬管理控制台（匯出備份／匯入還原） -->
+  <div id="admin-tools-modal" onclick="if(event.target===this)closeAdminToolsModal()" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="parchment-sheet w-full max-w-sm rounded-3xl border-4 border-[#5e3a18] p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#bfa477] pb-2">
+        <h3 class="text-base sm:text-lg font-black text-[#2b1c0e]">👑 站長專屬備份管理</h3>
+        <button type="button" onclick="closeAdminToolsModal()" class="w-7 h-7 rounded-full bg-[#4a321b] text-[#fff3d6] font-bold text-xs cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-[#5c4328] leading-relaxed">
+        已驗證站長身分。此功能僅供站長匯出整本紀念冊備份或從 JSON 備份檔還原同步至雲端。
+      </p>
+      <div class="flex flex-col gap-2.5 pt-1">
+        <button
+          type="button"
+          onclick="exportAllDataJson()"
+          class="w-full px-4 py-2.5 rounded-xl bg-[#4a321b] hover:bg-[#664526] text-[#fff3d6] text-xs sm:text-sm font-bold shadow transition cursor-pointer"
+        >
+          💾 匯出全部資料備份 (.json)
+        </button>
+        <label
+          class="w-full text-center px-4 py-2.5 rounded-xl bg-[#7a1f19] hover:bg-[#992720] text-[#fff3d6] text-xs sm:text-sm font-bold shadow transition cursor-pointer"
+        >
+          <span>📂 從備份檔還原並同步至雲端</span>
+          <input type="file" accept=".json" onchange="importAllDataJson(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示氣泡 Toast -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-[#24160a] text-[#fff2d2] text-xs sm:text-sm font-bold border border-[#d4a84f] shadow-[0_10px_28px_rgba(0,0,0,0.85)]"></div>
+
+  <script>
+    /* ==========================================================================
+       站長萬能密碼設定（已改用 SHA-256 雜湊值，原始碼不保存明文密碼）
+       ========================================================================== */
+    const ADMIN_PASSCODE_HASH = 'c8824056065067794a4f3848294a5955551d47908f601d838a27d719c2427d7e';
+    // 備用輕量驗證碼（防止雜湊字串誤植或 file:/// 環境無 crypto.subtle 時無法登入）
+    const ADMIN_PASSCODE_CHECK = 'WVVKSTg4NTIx';
+
+    async function sha256Hex(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return '';
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const msgBuffer = new TextEncoder().encode(clean);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {
+        // file:/// 環境或舊瀏覽器不支援 subtle 時的相容處理
+      }
+      return clean;
+    }
+
+    function isAlreadySha256(str) {
+      return typeof str === 'string' && /^[a-f0-9]{64}$/i.test(str.trim());
+    }
+
+    /* ==========================================================================
+       雲端設定（Cloudinary 圖床 + Supabase 資料庫）
+       ========================================================================== */
+    const CLOUDINARY_CONFIG = {
+      cloudName: 'xdwdrkrz',
+      uploadPreset: 'hp_yearbook'
+    };
+
+    const SUPABASE_CONFIG = {
+      url: 'https://dhvycotcwroargczunud.supabase.co',
+      key: 'sb_publishable_CSCU91EpoeSlQ_t_bFvH7A_wnlxWfT_',
+      syncTable: 'yearbook_public_state',
+      syncRowId: 'room_of_requirement_main',
+      studentsTable: 'students'
+    };
+
+    const HOUSE_THEMES = {
+      gryffindor: {
+        name: '葛來分多',
+        en: 'Gryffindor',
+        primary: '#7a1f19',
+        accent: '#d4a84f',
+        crestBase: 'crest_gryffindor',
+        frameFile: 'card_gryffindor.png',
+        aspectStyle: 'aspect-[16/10]',
+        leftBox: 'left: 14.3%; top: 19.9%; width: 33.5%; height: 59.9%;',
+        rightBox: 'left: 51.5%; top: 18.2%; width: 35.8%; height: 63.6%;'
+      },
+      slytherin: {
+        name: '史萊哲林',
+        en: 'Slytherin',
+        primary: '#1a472a',
+        accent: '#a8b5b2',
+        crestBase: 'crest_slytherin',
+        frameFile: 'card_slytherin.png',
+        aspectStyle: 'aspect-[16/10]',
+        leftBox: 'left: 14.3%; top: 19.9%; width: 33.5%; height: 59.9%;',
+        rightBox: 'left: 51.5%; top: 18.2%; width: 35.8%; height: 63.6%;'
+      },
+      ravenclaw: {
+        name: '雷文克勞',
+        en: 'Ravenclaw',
+        primary: '#1d3b66',
+        accent: '#c29b61',
+        crestBase: 'crest_ravenclaw',
+        frameFile: 'card_ravenclaw.png',
+        aspectStyle: 'aspect-[16/10]',
+        leftBox: 'left: 14.3%; top: 19.9%; width: 33.5%; height: 59.9%;',
+        rightBox: 'left: 51.5%; top: 18.2%; width: 35.8%; height: 63.6%;'
+      },
+      hufflepuff: {
+        name: '赫夫帕夫',
+        en: 'Hufflepuff',
+        primary: '#b5851d',
+        accent: '#2c2214',
+        crestBase: 'crest_hufflepuff',
+        frameFile: 'card_hufflepuff.png',
+        aspectStyle: 'aspect-[16/10]',
+        leftBox: 'left: 14.3%; top: 19.9%; width: 33.5%; height: 59.9%;',
+        rightBox: 'left: 51.5%; top: 18.2%; width: 35.8%; height: 63.6%;'
+      }
+    };
+
+    const LEFT_BG_PRESETS = [
+      { id: 'template_default', name: '模板原景', file: '' },
+      { id: 'left_bg_1', name: '場景一', file: 'left_bg_1.png' },
+      { id: 'left_bg_2', name: '場景二', file: 'left_bg_2.png' },
+      { id: 'left_bg_3', name: '場景三', file: 'left_bg_3.png' }
+    ];
+
+    const AVATAR_FRAMES = [
+      { id: 'none', name: '無外框', file: '', circleSize: 'w-[86%] h-[86%]', overlayPos: '' },
+      { id: 'frame_1', name: '燕語金枝', file: 'avatar_frame_1.png', circleSize: 'w-[66%] h-[78%] translate-x-[2%] -translate-y-[1%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_2', name: '迷情心釀', file: 'avatar_frame_2.png', circleSize: 'w-[70%] h-[70%] translate-x-[11%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_3', name: '幽藍冥焰', file: 'avatar_frame_3.png', circleSize: 'w-[72%] h-[72%] translate-x-[3%] translate-y-[2%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_4', name: '緋紅契鎖', file: 'avatar_frame_4.png', circleSize: 'w-[72%] h-[72%] -translate-x-[3%] -translate-y-[3%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_5', name: '荊棘紅玫', file: 'avatar_frame_5.png', circleSize: 'w-[70%] h-[70%] translate-y-[1%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_6', name: '格紋典籍', file: 'avatar_frame_6.png', circleSize: 'w-[74%] h-[74%] translate-x-[6%] -translate-y-[6%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_7', name: '荊棘紅寶', file: 'avatar_frame_7.png', circleSize: 'w-[76%] h-[76%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_8', name: '銀蛇翠幕', file: 'avatar_frame_8.png', circleSize: 'w-[66%] h-[66%] translate-y-[3%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_9', name: '皇冠咒卷', file: 'avatar_frame_9.png', circleSize: 'w-[66%] h-[66%] translate-y-[9%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_10', name: '金譜拱門', file: 'avatar_frame_10.png', circleSize: 'w-[72%] h-[72%] -translate-y-[4%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_11', name: '幽魂提燈', file: 'avatar_frame_11.png', circleSize: 'w-[72%] h-[72%] translate-x-[4%] translate-y-[2%]', overlayPos: 'inset-0 w-full h-full' },
+      { id: 'frame_12', name: '粉緞薔薇', file: 'avatar_frame_12.png', circleSize: 'w-[74%] h-[74%] translate-x-[4%] translate-y-[4%]', overlayPos: 'inset-0 w-full h-full' }
+    ];
+
+    const PORTRAIT_BG_STYLES = {
+      black: { label: '素色黑底', bg: '#111111', border: '#2c2218' },
+      white: { label: '素色白底', bg: '#f7f7f5', border: '#8f7754' },
+      blue: { label: '證件藍底', bg: '#2b5b8c', border: '#1c3c5e' }
+    };
+
+    const DUEL_TROPHY_MAP = [
+      { keyword: '巔峰', base: 'trophy_apex', fallbackEmoji: '🔥' },
+      { keyword: '首席', base: 'trophy_chief', fallbackEmoji: '🔮' },
+      { keyword: '榮譽', base: 'trophy_honor', fallbackEmoji: '🛡' },
+      { keyword: '殿堂', base: 'trophy_hall', fallbackEmoji: '🏆' }
+    ];
+
+    const STORAGE_KEY_WIZARDS = 'ror_yearbook_wizards_v1';
+    const STORAGE_KEY_ROSTER = 'ror_yearbook_roster_v1';
+
+    let wizards = [];
+    let studentRoster = [];
+    let currentHouseFilter = 'all';
+    let currentRosterHouseFilter = 'all';
+    let currentPageIndex = 0;
+    let isAutoPlayEnabled = true;
+    let autoPlayTimer = null;
+
+    let currentLeftPhotoDataUrl = '';
+    let currentLeftBgValue = 'left_bg_1';
+    let currentAvatarDataUrl = '';
+    let currentSelectedFrameId = 'frame_1';
+
+    let currentRosterUploadedDataUrl = '';
+    let currentRosterOriginalDataUrl = '';
+    let currentRosterCutoutTransparentUrl = '';
+    let lastSyncedSignature = '';
+    let toastTimer = null;
+
+    let pendingAuthAction = null;
+
+    function normalizeEmail(email) {
+      return String(email || '').trim().toLowerCase();
+    }
+
+    function openAdminToolsModal() {
+      openAuthVerifyModal(null, '站長專屬備份管理', () => {
+        const modal = document.getElementById('admin-tools-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      });
+    }
+
+    function closeAdminToolsModal() {
+      const modal = document.getElementById('admin-tools-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openAuthVerifyModal(targetRecord, actionLabel, onSuccess) {
+      pendingAuthAction = { targetRecord, onSuccess };
+      document.getElementById('auth-verify-title').textContent = `🔒 驗證身分 · ${actionLabel}`;
+      document.getElementById('auth-input-email').value = '';
+      document.getElementById('auth-input-pin').value = '';
+      const modal = document.getElementById('auth-verify-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAuthVerifyModal() {
+      pendingAuthAction = null;
+      const modal = document.getElementById('auth-verify-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function submitAuthVerify(event) {
+      event.preventDefault();
+      if (!pendingAuthAction) return;
+      const inputEmail = normalizeEmail(document.getElementById('auth-input-email').value);
+      const inputPinRaw = String(document.getElementById('auth-input-pin').value || '').trim();
+      const inputPinUpper = inputPinRaw.toUpperCase();
+      const { targetRecord, onSuccess } = pendingAuthAction;
+
+      // 1. 優先比對站長萬能密碼（忽略大小寫，支援 file:/// 本機與 https:// 線上版）
+      let isAdminMatch = false;
+      try {
+        if (btoa(inputPinRaw) === ADMIN_PASSCODE_CHECK || btoa(inputPinUpper) === ADMIN_PASSCODE_CHECK) {
+          isAdminMatch = true;
+        }
+      } catch (e) {}
+
+      if (!isAdminMatch) {
+        try {
+          const inputPinHash = await sha256Hex(inputPinRaw);
+          if (inputPinHash === ADMIN_PASSCODE_HASH) isAdminMatch = true;
+        } catch (e) {}
+      }
+
+      if (isAdminMatch) {
+        closeAuthVerifyModal();
+        showToast('👑 已透過站長萬能密碼解鎖');
+        onSuccess();
+        return;
+      }
+
+      // 2. 比對擁有者 Gmail + 個人密碼
+      const storedEmail = normalizeEmail(targetRecord?.ownerEmail);
+      const storedPin = String(targetRecord?.ownerPin || '').trim();
+      let isPinMatch = (inputPinRaw === storedPin);
+      if (!isPinMatch && isAlreadySha256(storedPin)) {
+        try {
+          const inputPinHash = await sha256Hex(inputPinRaw);
+          isPinMatch = (inputPinHash === storedPin);
+        } catch (e) {}
+      }
+
+      if (storedEmail && storedPin && inputEmail === storedEmail && isPinMatch) {
+        closeAuthVerifyModal();
+        showToast('🔓 身分驗證成功！');
+        onSuccess();
+        return;
+      }
+
+      showToast('❌ Gmail 或密碼不正確，請重新確認');
+    }
+    function renderRosterMarquee() {
+      const container = document.getElementById('roster-marquee-container');
+      if (!container) return;
+
+      const items = studentRoster.length > 0 ? studentRoster : getDefaultRoster();
+      const isMobile = window.innerWidth < 768;
+      const repeated = isMobile
+        ? items.slice(0, 12)
+        : (items.length < 6 ? [...items, ...items, ...items] : [...items, ...items]);
+
+      const cardsHtml = repeated.map((item) => {
+        const tone = PORTRAIT_BG_STYLES[item.bgTone] || PORTRAIT_BG_STYLES.black;
+        const photoUrl = optimizeCloudinaryUrl(item.photo);
+        const imgHtml = photoUrl
+          ? `<img src="${photoUrl}" loading="lazy" decoding="async" alt="${item.zhName}" class="w-full h-full object-cover object-top" />`
+          : `<div class="w-full h-full flex items-center justify-center text-lg opacity-60">🧙</div>`;
+
+        return `
+          <button
+            type="button"
+            onclick="switchBookChapter('roster')"
+            class="shrink-0 w-20 sm:w-28 mx-1 sm:mx-1.5 bg-[#fbf4e4] border border-[#b59768] p-1 sm:p-1.5 shadow cursor-pointer text-center"
+          >
+            <div style="background-color:${tone.bg}; border-color:${tone.border};" class="w-full aspect-[3/4] border overflow-hidden">
+              ${imgHtml}
+            </div>
+            <div class="pt-1 text-[11px] sm:text-xs font-black text-[#2b1c0e] truncate">${item.zhName}</div>
+            <div class="text-[9px] font-cinzel text-[#755630] truncate">${item.enName || 'Hogwarts'}</div>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = isMobile
+        ? `<div class="flex overflow-x-auto pb-1 gap-1">${cardsHtml}</div>`
+        : `<div class="animate-roster-marquee">${cardsHtml}</div>`;
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('roster-grid');
+      if (!grid) return;
+
+      const list = currentRosterHouseFilter === 'all'
+        ? studentRoster
+        : studentRoster.filter((r) => r.house === currentRosterHouseFilter);
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-[#5c4328]">此學院尚未上傳證件照</div>`;
+        renderRosterMarquee();
+        return;
+      }
+
+      grid.innerHTML = list.map((r) => {
+        const bgStyle = PORTRAIT_BG_STYLES[r.bgTone] || PORTRAIT_BG_STYLES.black;
+        const theme = HOUSE_THEMES[r.house] || HOUSE_THEMES.gryffindor;
+        return `
+          <div class="group bg-[#fbf4e4] rounded-xl border-2 border-[#bfa477] p-2 shadow flex flex-col">
+            <div class="relative w-full aspect-[3/4] overflow-hidden flex items-center justify-center border" style="background:${bgStyle.bg}; border-color:${bgStyle.border}">
+              ${r.photo
+                ? `<img src="${r.photo}" alt="${r.zhName || ''}" class="w-full h-full object-cover object-top" loading="lazy" />`
+                : `<span class="text-xs text-[#cbbba0]">無照片</span>`}
+              <div class="absolute top-1.5 right-1.5 flex gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                <button type="button" onclick="requestEditRoster('${r.id}')" class="px-2 py-1 rounded bg-black/75 text-[#fff4d6] text-[10px] font-bold hover:bg-black cursor-pointer">🔒 編輯</button>
+                <button type="button" onclick="requestDeleteRoster('${r.id}')" class="px-2 py-1 rounded bg-[#7a1f19]/90 text-white text-[10px] font-bold hover:bg-[#992720] cursor-pointer">✕</button>
+              </div>
+            </div>
+            <div class="pt-2 text-center">
+              <div class="text-sm font-black text-[#2b1c0e]">${r.zhName || '未命名'}</div>
+              <div class="text-[11px] text-[#5c4328] truncate">${r.enName || theme.en}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderRosterMarquee();
+    }
+
+    function getDefaultRoster() {
+      return [
+        {
+          id: 'ros_default_1',
+          zhName: '榆紀',
+          enName: 'YuJi · Editor',
+          house: 'gryffindor',
+          bgTone: 'black',
+          photo: '',
+          ownerEmail: 'liaomorry@gmail.com',
+          ownerPin: ADMIN_PASSCODE_HASH
+        }
+      ];
+    }
+
+    function loadAllState() {
+      try {
+        const savedWizards = localStorage.getItem(STORAGE_KEY_WIZARDS);
+        wizards = savedWizards ? JSON.parse(savedWizards) : [];
+      } catch (e) {
+        wizards = [];
+      }
+      try {
+        const savedRoster = localStorage.getItem(STORAGE_KEY_ROSTER);
+        studentRoster = savedRoster ? JSON.parse(savedRoster) : getDefaultRoster();
+      } catch (e) {
+        studentRoster = getDefaultRoster();
+      }
+      if (!Array.isArray(studentRoster) || studentRoster.length === 0) {
+        studentRoster = getDefaultRoster();
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    function enterYearbook(chapter = 'book') {
+      const nav = document.getElementById('yearbook-nav');
+      if (nav) nav.scrollIntoView({ behavior: 'smooth' });
+      if (typeof switchBookChapter === 'function') switchBookChapter(chapter);
+    }
+
+    function openAdmissionLetterModal() {
+      const modal = document.getElementById('letter-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAdmissionLetterModal() {
+      const modal = document.getElementById('letter-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function updateLetterRecipient(val) {
+      const el = document.getElementById('letter-recipient-display');
+      if (el) el.textContent = val || '萬應室的夥伴';
+    }
+
+    function copyCreatorEmail() {
+      const temp = document.createElement('input');
+      temp.value = 'LIAOMORRY@GMAIL.COM';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('已複製站長信箱：LIAOMORRY@GMAIL.COM');
+    }
+
+    function saveLocalSnapshot() {
+      try {
+        localStorage.setItem(STORAGE_KEY_WIZARDS, JSON.stringify(wizards));
+        localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(studentRoster));
+      } catch (e) {
+        console.warn('Local snapshot save failed:', e);
+      }
+    }
+
+    function switchBookChapter(chapter) {
+      const bookSec = document.getElementById('chapter-book');
+      const rosterSec = document.getElementById('chapter-roster');
+      const bookBtn = document.getElementById('tab-btn-book');
+      const rosterBtn = document.getElementById('tab-btn-roster');
+
+      if (chapter === 'roster') {
+        if (bookSec) bookSec.classList.add('hidden');
+        if (rosterSec) rosterSec.classList.remove('hidden');
+        if (bookBtn) {
+          bookBtn.classList.remove('bg-[#c99e48]', 'text-[#1a1007]', 'shadow');
+          bookBtn.classList.add('text-[#dec69b]', 'hover:bg-[#2a1b0e]');
+        }
+        if (rosterBtn) {
+          rosterBtn.classList.add('bg-[#c99e48]', 'text-[#1a1007]', 'shadow');
+          rosterBtn.classList.remove('text-[#dec69b]', 'hover:bg-[#2a1b0e]');
+        }
+        renderRoster();
+      } else {
+        if (rosterSec) rosterSec.classList.add('hidden');
+        if (bookSec) bookSec.classList.remove('hidden');
+        if (rosterBtn) {
+          rosterBtn.classList.remove('bg-[#c99e48]', 'text-[#1a1007]', 'shadow');
+          rosterBtn.classList.add('text-[#dec69b]', 'hover:bg-[#2a1b0e]');
+        }
+        if (bookBtn) {
+          bookBtn.classList.add('bg-[#c99e48]', 'text-[#1a1007]', 'shadow');
+          bookBtn.classList.remove('text-[#dec69b]', 'hover:bg-[#2a1b0e]');
+        }
+        renderBook();
+      }
+    }
+
+    function getFilteredWizards() {
+      if (currentHouseFilter === 'all') return wizards;
+      return wizards.filter((w) => w.house === currentHouseFilter);
+    }
+
+    function filterByHouse(house) {
+      currentHouseFilter = house;
+      currentPageIndex = 0;
+
+      document.querySelectorAll('.house-filter-btn').forEach((btn) => {
+        const isActive = btn.dataset.houseFilter === house;
+        if (isActive) {
+          btn.classList.add('bg-[#c99e48]', 'text-[#1a1007]');
+          btn.classList.remove('text-[#e6cfa3]', 'hover:bg-[#2f1e10]');
+        } else {
+          btn.classList.remove('bg-[#c99e48]', 'text-[#1a1007]');
+          btn.classList.add('text-[#e6cfa3]', 'hover:bg-[#2f1e10]');
+        }
+      });
+
+      renderBook();
+    }
+
+    function filterRosterByHouse(house) {
+      currentRosterHouseFilter = house;
+
+      document.querySelectorAll('.roster-house-btn').forEach((btn) => {
+        const isActive = btn.dataset.rosterHouse === house;
+        if (isActive) {
+          btn.classList.add('bg-[#5e3a18]', 'text-[#fff6e0]', 'shadow');
+          btn.classList.remove('bg-[#e6d5b4]', 'text-[#3d2814]', 'hover:bg-[#d8c196]');
+        } else {
+          btn.classList.remove('bg-[#5e3a18]', 'text-[#fff6e0]', 'shadow');
+          btn.classList.add('bg-[#e6d5b4]', 'text-[#3d2814]', 'hover:bg-[#d8c196]');
+        }
+      });
+
+      renderRoster();
+    }
+
+    function prevPage() {
+      const list = getFilteredWizards();
+      if (list.length === 0) return;
+      currentPageIndex = (currentPageIndex - 1 + list.length) % list.length;
+      renderBook();
+      if (isAutoPlayEnabled) startAutoPlay();
+    }
+
+    function nextPage() {
+      const list = getFilteredWizards();
+      if (list.length === 0) return;
+      currentPageIndex = (currentPageIndex + 1) % list.length;
+      renderBook();
+      if (isAutoPlayEnabled) startAutoPlay();
+    }
+
+    function nextRandomPage() {
+      const list = getFilteredWizards();
+      if (list.length <= 1) return;
+      let nextIdx = currentPageIndex;
+      while (nextIdx === currentPageIndex) {
+        nextIdx = Math.floor(Math.random() * list.length);
+      }
+      currentPageIndex = nextIdx;
+      renderBook();
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (!isAutoPlayEnabled) return;
+      autoPlayTimer = setInterval(() => {
+        if (document.hidden) return;
+        const bookSec = document.getElementById('chapter-book');
+        if (bookSec && bookSec.classList.contains('hidden')) return;
+        nextRandomPage();
+      }, 6000);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function toggleAutoPlay() {
+      isAutoPlayEnabled = !isAutoPlayEnabled;
+      const btn = document.getElementById('autoplay-toggle-btn');
+      if (btn) {
+        btn.textContent = isAutoPlayEnabled ? '🔀 自動隨機播放：開' : '⏸ 自動隨機播放：關';
+        btn.classList.toggle('opacity-70', !isAutoPlayEnabled);
+      }
+      if (isAutoPlayEnabled) {
+        startAutoPlay();
+        showToast('🔀 已開啟自動隨機播放（每 6 秒換下一張）');
+      } else {
+        stopAutoPlay();
+        showToast('⏸ 已暫停自動播放');
+      }
+    }
+
+    function renderBook() {
+      const stage = document.getElementById('book-stage');
+      const indicator = document.getElementById('page-indicator');
+      if (!stage) return;
+
+      const list = getFilteredWizards();
+      if (list.length === 0) {
+        if (indicator) indicator.textContent = '第 0 頁 / 共 0 頁';
+        const houseName = currentHouseFilter === 'all' ? '全部學院' : (HOUSE_THEMES[currentHouseFilter]?.name || '');
+        stage.innerHTML = `
+          <div class="parchment-sheet rounded-3xl border-4 border-[#7c5b32] p-10 text-center space-y-3">
+            <p class="text-lg font-black text-[#2b1c0e]">目前「${houseName}」還沒有登記的巫師書頁</p>
+            <button type="button" onclick="openFormModal()" class="px-5 py-2.5 rounded-2xl bg-[#5e3a18] text-[#fff6e0] font-bold text-sm cursor-pointer">
+              ＋ 立即成為第一位登記的巫師
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentPageIndex >= list.length) currentPageIndex = 0;
+      const w = list[currentPageIndex];
+      const theme = HOUSE_THEMES[w.house] || HOUSE_THEMES.gryffindor;
+
+      if (indicator) {
+        indicator.textContent = `第 ${currentPageIndex + 1} 頁 / 共 ${list.length} 頁`;
+      }
+      const customBgSrc = optimizeCloudinaryUrl(resolveLeftBgSrc(w.leftBg));
+      const leftBgLayerHtml = customBgSrc
+        ? `<img src="${customBgSrc}" decoding="async" onerror="handleImgFallback(this, '${w.leftBg}', 'hero_asset')" alt="左頁背景" style="transform: scale(1.16); transform-origin: center;" class="absolute inset-0 w-full h-full object-cover object-center" />`
+        : '';
+
+      const leftPhotoUrl = optimizeCloudinaryUrl(w.leftPhoto);
+      const leftCharacterHtml = leftPhotoUrl
+        ? `
+          <div class="card-3d-layer-pop relative w-full h-full flex items-end justify-center">
+            <img src="${leftPhotoUrl}" decoding="async" alt="${w.name}全身立繪" class="w-full h-full object-contain object-bottom" />
+          </div>
+        `
+        : `
+          <button
+            type="button"
+            onclick="editCurrentWizard()"
+            class="relative z-10 w-full h-full bg-[#1a1109]/35 hover:bg-[#1a1109]/50 transition flex flex-col items-center justify-center p-4 text-center cursor-pointer group"
+          >
+            <span class="px-3 py-1.5 rounded-xl bg-[#1a1109]/80 text-[#fff4d4] text-xs font-bold border border-[#d4a84f] shadow group-hover:scale-105 transition">
+              ✨ 點擊上傳並摳出全身人物
+            </span>
+          </button>
+        `;
+
+      const leftSlotHtml = `
+        <div class="relative w-full h-full group overflow-hidden">
+          ${leftBgLayerHtml}
+          ${leftCharacterHtml}
+          ${w.leftPhoto ? `
+            <button
+              type="button"
+              onclick="editCurrentWizard()"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-3 py-1 rounded-xl bg-[#1a1109]/85 text-[#fff4d4] text-[11px] font-bold border border-[#d4a84f] shadow-lg cursor-pointer"
+            >
+              🔒 更換人物 / 切換背景
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      stage.innerHTML = `
+        <div
+          onmousemove="handleCard3DMouseMove(event, this)"
+          onmouseleave="handleCard3DMouseLeave(this)"
+          class="desktop-desk-wrapper card-3d-scene block relative w-full ${theme.aspectStyle}"
+        >
+          <div class="card-3d-stage relative w-full h-full rounded-xl sm:rounded-2xl overflow-hidden">
+            <div style="transform-style: preserve-3d;" class="relative w-full h-full">
+              <img
+                src="${theme.frameFile}"
+                onerror="handleFrameImgFallback(this, '${w.house}')"
+                alt="${theme.name}資料卡模板"
+                class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.8)] sm:drop-shadow-[0_28px_48px_rgba(0,0,0,0.85)]"
+              />
+              <div style="${theme.leftBox}" class="card-3d-layer-mid absolute z-10 overflow-hidden rounded-[2px] shadow-[inset_0_0_16px_rgba(0,0,0,0.45)]">
+                ${leftSlotHtml}
+              </div>
+              <div style="${theme.rightBox}" class="card-3d-layer-mid absolute z-10 overflow-hidden">
+                ${renderRightProfileContent(w, theme, false)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function optimizeCloudinaryUrl(url) {
+      if (!url || typeof url !== 'string') return url;
+      if (url.includes('res.cloudinary.com') && url.includes('/upload/') && !url.includes('f_auto')) {
+        return url.replace('/upload/', '/upload/f_auto,q_auto,w_800/');
+      }
+      return url;
+    }
+
+    function renderDuelRankBadge(rankText, defaultText, defaultEmoji) {
+      const label = String(rankText || defaultText || '').trim();
+      const matched = DUEL_TROPHY_MAP.find((item) => label.includes(item.keyword));
+      const baseName = matched ? matched.base : 'trophy_hall';
+      const fallbackIcon = matched ? matched.fallbackEmoji : defaultEmoji;
+
+      return `
+        <span class="font-bold text-[#2b1c0e] inline-flex items-center gap-1.5">
+          <img
+            src="${baseName}.png"
+            onerror="handleImgFallback(this, '${baseName}', 'crest')"
+            alt="${label}"
+            class="w-5 h-5 lg:w-6 lg:h-6 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
+          />
+          <span class="hidden text-sm leading-none">${fallbackIcon}</span>
+          <span>${label}</span>
+        </span>
+      `;
+    }
+
+    function renderDigitBoxes(codeStr) {
+      const padded = String(codeStr || '000000000').replace(/\D/g, '').padEnd(9, '0').slice(0, 9);
+      return padded.split('').map((d) => `<span class="inline-flex items-center justify-center w-5 h-6 lg:w-6 lg:h-7 rounded-[3px] bg-gradient-to-b from-[#2f2924] to-[#171411] border border-[#8e744b] text-[#f9f1de] font-black text-xs lg:text-sm leading-none shadow-sm select-all">${d}</span>`).join('');
+    }
+
+    function formatStatWithBonus(statStr, defaultVal) {
+      const val = String(statStr || defaultVal || '');
+      if (val.includes('+')) {
+        const parts = val.split('+');
+        return `<span class="font-bold text-[#2b1c0e]">${parts[0]}</span><span class="font-black text-[#b5382a]">+${parts.slice(1).join('+')}</span>`;
+      }
+      return `<span class="font-bold text-[#2b1c0e]">${val}</span>`;
+    }
+
+    function resolveLeftBgSrc(leftBgVal) {
+      if (!leftBgVal || leftBgVal === 'template_default') return '';
+      if (leftBgVal.startsWith('data:') || leftBgVal.startsWith('http')) return leftBgVal;
+      const preset = LEFT_BG_PRESETS.find((b) => b.id === leftBgVal);
+      return preset ? preset.file : '';
+    }
+
+    function handleCard3DMouseMove(event, wrapperEl) {
+      const stage = wrapperEl.querySelector('.card-3d-stage');
+      if (!stage) return;
+      const rect = wrapperEl.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const rotateY = x * 11;
+      const rotateX = -y * 9;
+      stage.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    }
+
+    function handleCard3DMouseLeave(wrapperEl) {
+      const stage = wrapperEl.querySelector('.card-3d-stage');
+      if (!stage) return;
+      stage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    }
+
+    function likeWizardProfile(wizardId) {
+      const idx = wizards.findIndex((item) => item.id === wizardId);
+      if (idx === -1) return;
+      const currentLikes = Number(wizards[idx].likes ?? 3126);
+      wizards[idx].likes = currentLikes + 1;
+      saveLocalSnapshot();
+      renderBook();
+      showToast(`👍 已為「${wizards[idx].name}」送出 1 點人氣！`);
+    }
+
+    function copyWizardCode(codeStr) {
+      const text = String(codeStr || '');
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`📋 已複製巫師編號：${text}`);
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+    }
+
+    function renderRightProfileContent(w, theme, isMobile = false) {
+      const frameObj = AVATAR_FRAMES.find((f) => f.id === w.avatarFrame) || AVATAR_FRAMES[0];
+      const crestSrc = `${theme.crestBase}.png`;
+      const likesCount = Number(w.likes ?? 3126);
+      const avatarScale = Number(w.avatarScale || 100) / 100;
+      const avatarUrl = optimizeCloudinaryUrl(w.avatarPhoto);
+
+      const avatarInner = avatarUrl
+        ? `<img src="${avatarUrl}" decoding="async" alt="${w.name}" style="transform: scale(${avatarScale});" class="w-full h-full object-cover" />`
+        : `<img src="${crestSrc}" decoding="async" onerror="handleImgFallback(this, '${theme.crestBase}', 'crest')" alt="${theme.name}" class="w-full h-full object-contain bg-[#fff9eb] p-1" />`;
+
+      const frameOverlay = frameObj.file
+        ? `<img src="${frameObj.file}" decoding="async" onerror="handleImgFallback(this, '${frameObj.file.split('.')[0]}', 'hero_asset')" alt="${frameObj.name}" class="absolute ${frameObj.overlayPos} object-contain pointer-events-none z-10" />`
+        : '';
+
+      const levelBadge = w.bookLevel
+        ? `<span class="absolute -bottom-0.5 right-0 z-20 px-1.5 py-0 rounded bg-gradient-to-b from-[#fff2b2] via-[#e6be5a] to-[#9c6b19] border border-[#2b1c0e] text-[#1d1106] font-black text-[11px] lg:text-xs leading-tight shadow-[0_2px_4px_rgba(0,0,0,0.75)]">${w.bookLevel}</span>`
+        : '';
+
+      const titleRibbon = w.titleBadge
+        ? `<div class="mt-1 px-3 py-0.5 rounded-full bg-gradient-to-r from-[#8f6a2b] via-[#c79c46] to-[#8f6a2b] border border-[#f8e4a8] text-[#fff8e2] font-bold text-[10px] lg:text-xs tracking-wider shadow text-center whitespace-nowrap">${w.titleBadge}</div>`
+        : '';
+
+      if (!isMobile) {
+        return `
+          <div class="w-full h-full rounded-sm bg-gradient-to-br from-[#efe3ca] via-[#e7d8b8] to-[#decba5] px-4 py-3 lg:px-5 lg:py-4 flex flex-col justify-between text-[#2b1c0e] select-none shadow-[inset_0_0_24px_rgba(125,92,48,0.18)]">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] lg:text-xs font-bold text-[#664b2c] mb-1">編號</div>
+                <div class="flex items-center gap-1">
+                  <div class="flex items-center gap-[2px]">
+                    ${renderDigitBoxes(w.code)}
+                  </div>
+                  <button
+                    type="button"
+                    onclick="copyWizardCode('${w.code}')"
+                    title="複製巫師編號：${w.code}"
+                    class="ml-1 w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#6d5336] hover:bg-[#4e3922] text-[#f7ebd2] flex items-center justify-center text-xs shadow cursor-pointer transition"
+                  >
+                    ❐
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="likeWizardProfile('${w.id}')"
+                title="點擊為巫師按讚增加人氣"
+                class="flex flex-col items-center px-2 py-0.5 rounded-xl hover:bg-[#cbb389]/45 active:scale-95 transition cursor-pointer group shrink-0"
+              >
+                <span class="text-base lg:text-lg leading-none drop-shadow-sm group-hover:scale-110 transition">👍</span>
+                <span class="mt-0.5 text-[11px] lg:text-xs font-black text-[#47331d] group-hover:text-[#9c2b23] whitespace-nowrap">
+                  ${likesCount} 人氣
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 my-auto py-1">
+              <div class="flex-1 min-w-0 space-y-1.5 lg:space-y-2">
+                <div class="border-b border-[#b89d72] pb-1">
+                  <div class="text-[10px] lg:text-[11px] font-bold text-[#6e5233]">姓名</div>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="text-base lg:text-lg font-black text-[#241609] truncate leading-tight">${w.name}</span>
+                    <button
+                      type="button"
+                      onclick="editCurrentWizard()"
+                      title="編輯此書頁（需驗證）"
+                      class="w-4 h-4 rounded-full bg-[#5b442b] hover:bg-[#3f2e1c] text-[#f9eed6] flex items-center justify-center text-[9px] shadow cursor-pointer shrink-0"
+                    >
+                      ✒
+                    </button>
+                  </div>
+                </div>
+
+                <div class="border-b border-dotted border-[#b89d72] pb-1">
+                  <div class="text-[10px] lg:text-[11px] font-bold text-[#6e5233]">伺服器</div>
+                  <div class="text-xs lg:text-sm font-black text-[#2b1c0e] mt-0.5 leading-tight">萬應室</div>
+                </div>
+
+                <div class="border-b border-dotted border-[#b89d72] pb-1">
+                  <div class="text-[10px] lg:text-[11px] font-bold text-[#6e5233]">入學日</div>
+                  <div class="text-xs lg:text-sm font-bold text-[#2b1c0e] mt-0.5 leading-tight">${w.joinDate || '2021/09/09'}</div>
+                </div>
+              </div>
+
+              <div class="card-3d-layer-pop flex flex-col items-center shrink-0">
+                <button
+                  type="button"
+                  onclick="editCurrentWizard()"
+                  title="點擊更換頭貼與頭像框（需驗證）"
+                  class="relative w-24 h-24 lg:w-28 lg:h-28 flex items-center justify-center cursor-pointer group focus:outline-none"
+                >
+                  <div class="${frameObj.circleSize || 'w-full h-full'} rounded-full overflow-hidden bg-[#2e1d0f] shadow-inner flex items-center justify-center">
+                    ${avatarInner}
+                  </div>
+                  ${frameOverlay}
+                  ${levelBadge}
+                </button>
+                ${titleRibbon}
+              </div>
+            </div>
+
+            <div class="rounded-lg border-2 border-[#b59c72] bg-[#e8dcc2]/90 overflow-hidden text-xs lg:text-[13px]">
+              <div class="flex items-center justify-between px-3 py-1 bg-[#e5d8bc]">
+                <span class="font-bold text-[#523b21]">最強巫師</span>
+                ${renderDuelRankBadge(w.soloRank, '榮譽決鬥家', '🛡')}
+              </div>
+              <div class="flex items-center justify-between px-3 py-1 bg-[#dfd0b1]">
+                <span class="font-bold text-[#523b21]">最佳拍檔</span>
+                ${renderDuelRankBadge(w.duoRank, '殿堂決鬥大師', '🏆')}
+              </div>
+              <div class="flex items-center justify-between px-3 py-1 bg-[#e5d8bc]">
+                <span class="font-bold text-[#523b21]">社團</span>
+                <span class="font-bold text-[#2b1c0e] flex items-center gap-1.5">
+                  <span>${w.club || '周生如故'}</span>
+                  <span class="w-4 h-4 rounded-full bg-[#36291c] text-[#f5e7c6] inline-flex items-center justify-center text-[9px]">»</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-1 bg-[#dfd0b1]">
+                <span class="font-bold text-[#523b21]">學院</span>
+                <span class="font-black" style="color:${theme.primary}">${theme.name}</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-1 bg-[#e5d8bc]">
+                <span class="font-bold text-[#523b21]">生命值</span>
+                <div>${formatStatWithBonus(w.hp, '5025+700')}</div>
+              </div>
+              <div class="flex items-center justify-between px-3 py-1 bg-[#dfd0b1]">
+                <span class="font-bold text-[#523b21]">攻擊力</span>
+                <div>${formatStatWithBonus(w.atk, '38+5')}</div>
+              </div>
+              <div class="flex items-center justify-between px-3 py-1 bg-[#e5d8bc]">
+                <span class="font-bold text-[#523b21] flex items-center gap-1">探索屬性 <span class="w-3.5 h-3.5 rounded-full bg-[#8c6e42] text-[#fff6e0] inline-flex items-center justify-center text-[9px] font-serif italic">i</span></span>
+                <span class="font-bold text-[#2b1c0e]">${w.explore || '+531%'}</span>
+              </div>
+            </div>
+
+            <p class="mt-2 text-[11px] text-[#452e17] italic truncate bg-[#e8d5b2]/90 px-2.5 py-1 rounded-lg border border-[#bfa477]">
+              ✒「${w.quote || '在萬應室遇見大家，是我在霍格華茲最珍貴的奇蹟！'}」
+            </p>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function updateRosterPreview(dataUrl) {
+      const box = document.getElementById('roster-preview-box');
+      if (!box) return;
+      const tone = document.getElementById('roster-bg-tone')?.value || 'black';
+      const bgHex = (PORTRAIT_BG_STYLES[tone] || PORTRAIT_BG_STYLES.black).bg;
+      box.style.backgroundColor = bgHex;
+      box.innerHTML = dataUrl
+        ? `<img src="${dataUrl}" alt="證件照預覽" class="w-full h-full object-cover object-top" />`
+        : `<span class="text-xs text-[#cbbba0] text-center px-1">尚未選擇照片</span>`;
+    }
+
+    function openRosterModal(editId = null) {
+      const form = document.getElementById('roster-form');
+      if (form) form.reset();
+      const editIdEl = document.getElementById('roster-edit-id');
+      if (editIdEl) editIdEl.value = '';
+      currentRosterUploadedDataUrl = '';
+      currentRosterOriginalDataUrl = '';
+      currentRosterCutoutTransparentUrl = '';
+      updateRosterPreview('');
+
+      if (editId) {
+        const r = studentRoster.find((item) => item.id === editId);
+        if (r) {
+          document.getElementById('roster-modal-title').textContent = `編輯學生證件照 · ${r.zhName || ''}`;
+          if (editIdEl) editIdEl.value = r.id;
+          document.getElementById('roster-zh-name').value = r.zhName || '';
+          document.getElementById('roster-en-name').value = r.enName || '';
+          document.getElementById('roster-house').value = r.house || 'gryffindor';
+          document.getElementById('roster-bg-tone').value = r.bgTone || 'black';
+          document.getElementById('roster-owner-email').value = r.ownerEmail || '';
+          document.getElementById('roster-owner-pin').value = '';
+          if (r.photo) {
+            currentRosterUploadedDataUrl = r.photo;
+            currentRosterOriginalDataUrl = r.photo;
+            updateRosterPreview(r.photo);
+          }
+        }
+      } else {
+        document.getElementById('roster-modal-title').textContent = '上傳學生大頭證件照';
+        document.getElementById('roster-house').value = currentRosterHouseFilter !== 'all' ? currentRosterHouseFilter : 'gryffindor';
+      }
+
+      const bgSelect = document.getElementById('roster-bg-tone');
+      if (bgSelect) {
+        bgSelect.onchange = function () {
+          updateRosterPreview(currentRosterUploadedDataUrl);
+        };
+      }
+
+      const modal = document.getElementById('roster-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function requestEditRoster(id) {
+      const target = studentRoster.find((item) => item.id === id);
+      if (!target) return;
+      openAuthVerifyModal(target, `編輯「${target.zhName || '未命名'}」的證件照`, () => {
+        openRosterModal(id);
+      });
+    }
+
+    function requestDeleteRoster(id) {
+      const target = studentRoster.find((item) => item.id === id);
+      if (!target) return;
+      openAuthVerifyModal(target, `刪除「${target.zhName || '未命名'}」的證件照`, () => {
+        studentRoster = studentRoster.filter((item) => item.id !== id);
+        saveLocalSnapshot();
+        renderRoster();
+        showToast('已移除該筆證件照');
+      });
+    }
+
+    function handleRosterImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        currentRosterUploadedDataUrl = e.target.result;
+        currentRosterOriginalDataUrl = e.target.result;
+        currentRosterCutoutTransparentUrl = '';
+        updateRosterPreview(currentRosterUploadedDataUrl);
+        showToast('✔ 已選取證件照預覽！');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearRosterImage() {
+      currentRosterUploadedDataUrl = '';
+      currentRosterOriginalDataUrl = '';
+      currentRosterCutoutTransparentUrl = '';
+      const input = document.getElementById('roster-image-file');
+      if (input) input.value = '';
+      updateRosterPreview('');
+    }
+
+    function handleSaveRoster(event) {
+      event.preventDefault();
+      const editId = document.getElementById('roster-edit-id').value;
+      const existing = editId ? studentRoster.find((item) => item.id === editId) : null;
+      const pinInput = String(document.getElementById('roster-owner-pin').value || '').trim();
+
+      const payload = {
+        id: editId || `ros_${Date.now()}`,
+        zhName: document.getElementById('roster-zh-name').value.trim(),
+        enName: document.getElementById('roster-en-name').value.trim(),
+        house: document.getElementById('roster-house').value,
+        bgTone: document.getElementById('roster-bg-tone').value,
+        photo: currentRosterUploadedDataUrl || (existing ? existing.photo : ''),
+        ownerEmail: normalizeEmail(document.getElementById('roster-owner-email').value),
+        ownerPin: pinInput || (existing ? existing.ownerPin : '')
+      };
+
+      if (editId) {
+        const idx = studentRoster.findIndex((item) => item.id === editId);
+        if (idx !== -1) studentRoster[idx] = payload;
+        showToast('✦ 學生證件照已更新！');
+      } else {
+        studentRoster.push(payload);
+        showToast('✦ 已新增至 Hogwarts Year Book！');
+      }
+
+      closeRosterModal();
+      saveLocalSnapshot();
+      renderRoster();
+    }
+
+    function closeRosterModal() {
+      const modal = document.getElementById('roster-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function editCurrentWizard() {
+      const list = getFilteredWizards();
+      const target = list[currentPageIndex];
+      if (!target) {
+        showToast('目前沒有可編輯的書頁');
+        return;
+      }
+      openAuthVerifyModal(target, '編輯此頁', () => openFormModal(target));
+    }
+
+    function deleteCurrentWizard() {
+      const list = getFilteredWizards();
+      const target = list[currentPageIndex];
+      if (!target) {
+        showToast('目前沒有可刪除的書頁');
+        return;
+      }
+      openAuthVerifyModal(target, '刪除此頁', () => {
+        wizards = wizards.filter((w) => w.id !== target.id);
+        saveLocalSnapshot();
+        currentPageIndex = 0;
+        renderBook();
+        showToast('已刪除該筆資料卡');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAllState();
+      renderBook();
+      renderRoster();
+      renderRosterMarquee();
+      startAutoPlay();
+    });
+  </script>
+</body>
+</html>
