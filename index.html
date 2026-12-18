@@ -1761,9 +1761,15 @@
       const preview = document.getElementById('left-photo-preview');
       if (!preview) return;
       const bgSrc = resolveLeftBgSrc(currentLeftBgValue);
-      const bgImg = bgSrc ? `<img src="${bgSrc}" style="transform: scale(1.16); transform-origin: center;" class="absolute inset-0 w-full h-full object-cover object-center" />` : '';
+      const bgBaseName = currentLeftBgValue && currentLeftBgValue.startsWith('left_bg_') ? currentLeftBgValue : '';
+      const bgFallbackAttr = bgBaseName
+        ? `onerror="handleImgFallback(this, '${bgBaseName}', 'hero_asset')"`
+        : `onerror="this.style.display='none'"`;
+      const bgImg = bgSrc
+        ? `<img src="${bgSrc}" ${bgFallbackAttr} style="transform: scale(1.16); transform-origin: center;" class="absolute inset-0 w-full h-full object-cover object-center" />`
+        : '';
       const charImg = currentLeftPhotoDataUrl
-        ? `<img src="${currentLeftPhotoDataUrl}" class="relative z-10 w-full h-full object-contain object-bottom drop-shadow" />`
+        ? `<img src="${currentLeftPhotoDataUrl}" onerror="this.style.display='none'" class="relative z-10 w-full h-full object-contain object-bottom drop-shadow" />`
         : `<span class="relative z-10 text-[11px] text-[#f3dfb8] px-1">左頁全身照</span>`;
       preview.innerHTML = `${bgImg}${charImg}`;
     }
